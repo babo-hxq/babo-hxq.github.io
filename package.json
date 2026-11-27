@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "preview:3min": "pnpm run build && node scripts/timed-preview.mjs",
     "start": "astro dev",
     "check": "astro check",
     "build": "astro build && pagefind --site dist",

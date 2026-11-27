@@ -1,0 +1,13 @@
+---
+import ResumeAccess from "@components/ResumeAccess.svelte";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import encrypted from "../resume.encrypted.json";
+import { url } from "../utils/url-utils";
+---
+
+<MainGridLayout title="个人简历" description="输入访问码查看个人简历。">
+    <ResumeAccess client:load payload={encrypted} home={url("/")}>
+        <Icon name="fa6-solid:lock" />
+    </ResumeAccess>
+</MainGridLayout>

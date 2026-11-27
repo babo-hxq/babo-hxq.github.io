@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { POST_CATEGORIES } from "../constants/categories";
 
 const postsCollection = defineCollection({
 	schema: z.object({
@@ -9,7 +10,7 @@ const postsCollection = defineCollection({
 		description: z.string().optional().default(""),
 		image: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
-		category: z.string().optional().nullable().default(""),
+		category: z.enum(POST_CATEGORIES).catch("其他"),
 		lang: z.string().optional().default(""),
 
 		/* For internal use */

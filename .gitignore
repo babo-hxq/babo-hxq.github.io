@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# Local reports and screenshots, including résumé previews
+/GPT_output/
+
 # generated types
 .astro/
 

@@ -26,7 +26,7 @@ import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-cop
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://fuwari.vercel.app/",
+	site: "https://babo-hxq.github.io",
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
@@ -34,6 +34,7 @@ export default defineConfig({
 			nesting: true,
 		}),
 		swup({
+			loadOnIdle: false,
 			theme: false,
 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
 			// the default value `transition-` cause transition delay

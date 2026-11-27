@@ -4,13 +4,12 @@ import {
 	DEFAULT_THEME,
 	LIGHT_MODE,
 } from "@constants/constants.ts";
-import { expressiveCodeConfig } from "@/config";
+import { expressiveCodeConfig, siteConfig } from "@/config";
 import type { LIGHT_DARK_MODE } from "@/types/config";
 
 export function getDefaultHue(): number {
-	const fallback = "250";
-	const configCarrier = document.getElementById("config-carrier");
-	return Number.parseInt(configCarrier?.dataset.hue || fallback, 10);
+	const hue = document.getElementById("config-carrier")?.dataset.hue;
+	return hue ? Number.parseInt(hue, 10) : siteConfig.themeColor.hue;
 }
 
 export function getHue(): number {

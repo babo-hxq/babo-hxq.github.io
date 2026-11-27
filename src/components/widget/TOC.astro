@@ -201,6 +201,10 @@ class TableOfContents extends HTMLElement {
     };
 
     connectedCallback() {
+        if (document.documentElement.classList.contains("from-search")) {
+            requestAnimationFrame(() => { if (this.isConnected) this.init(); });
+            return;
+        }
         // wait for the onload animation to finish, which makes the `getBoundingClientRect` return correct values
         const element = document.querySelector('.prose');
         if (element) {

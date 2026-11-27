@@ -1,0 +1,40 @@
+---
+import { getEntry, render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Markdown from "@components/misc/Markdown.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+
+const introduction = await getEntry("spec", "home");
+if (!introduction) throw new Error("Home introduction not found");
+const { Content } = await render(introduction);
+
+const sections = [
+    { title: "我的爱好", href: "/hobbies/", icon: "fa6-solid:gamepad", description: "棋类与游戏，记录兴趣中的点滴。" },
+    { title: "我的资料库", href: "/library/", icon: "fa6-solid:book-open", description: "学习笔记与资料，留给未来的自己。" },
+    { title: "个人简历", href: "/resume/", icon: "fa6-solid:address-card", description: "教育、项目与社会经历，整理成长的足迹。" },
+];
+---
+
+<MainGridLayout title="首页" description="关于我，以及我的兴趣、学习笔记与成长经历。">
+    <section class="card-base p-6 md:p-9 mb-4">
+        <Markdown class="custom-md"><Content /></Markdown>
+    </section>
+    <section class="card-base p-6 md:p-9 mb-4" aria-labelledby="explore-title">
+        <h2 id="explore-title" class="text-xl font-bold text-90 mb-5">逛逛我的空间</h2>
+        <div class="flex flex-col gap-3">
+            {sections.map((section) => (
+                <a href={url(section.href)} class="group btn-plain rounded-xl p-4 flex gap-4 items-center !justify-start">
+                    <span class="shrink-0 rounded-xl bg-[var(--btn-regular-bg)] text-[var(--primary)] w-12 h-12 flex items-center justify-center">
+                        <Icon name={section.icon} class="text-xl" />
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-lg font-bold text-90 mb-1">{section.title}</h3>
+                        <p class="text-sm text-75 leading-relaxed">{section.description}</p>
+                    </div>
+                    <Icon name="fa6-solid:arrow-right" class="shrink-0 text-[var(--primary)] transition-transform group-hover:translate-x-1" />
+                </a>
+            ))}
+        </div>
+    </section>
+</MainGridLayout>

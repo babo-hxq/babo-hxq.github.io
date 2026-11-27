@@ -1,0 +1,30 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+const hobbies = [
+    { id: "board-games", title: "棋类", icon: "fa6-solid:chess-knight", description: "棋局、对弈与思考。" },
+    { id: "arknights", title: "游戏：明日方舟", icon: "fa6-solid:gamepad", description: "关卡、阵容与游玩记录。" },
+    { id: "building-games", title: "游戏：建筑类、经营类", icon: "fa6-solid:city", description: "规划、建造与自己的小世界。" },
+    { id: "classic-games", title: "游戏：红色警戒", icon: "fa6-solid:flag", description: "经典游戏里的回忆与新发现。" },
+];
+---
+
+<MainGridLayout title="我的爱好" description="棋类、明日方舟、建筑类游戏与红警等经典游戏。">
+    <header class="card-base p-6 md:p-8 mb-4">
+        <h1 class="text-3xl font-bold text-90">我的爱好</h1>
+        <p class="text-75 leading-relaxed mt-3">棋盘上的推演，游戏里的世界。把喜欢的事，一点点记录下来。</p>
+    </header>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        {hobbies.map((hobby) => (
+            <section id={hobby.id} aria-labelledby={`${hobby.id}-title`} class="card-base p-6 md:p-7">
+                <div class="rounded-xl bg-[var(--btn-regular-bg)] text-[var(--primary)] w-14 h-14 flex items-center justify-center mb-6">
+                    <Icon name={hobby.icon} class="text-2xl" />
+                </div>
+                <h2 id={`${hobby.id}-title`} class="text-xl font-bold text-90 mb-3">{hobby.title}</h2>
+                <p class="text-75 leading-relaxed">{hobby.description}</p>
+                <p class="text-50 text-sm border-t border-[var(--line-divider)] mt-6 pt-4">内容待补充</p>
+            </section>
+        ))}
+    </div>
+</MainGridLayout>
