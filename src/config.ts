@@ -48,7 +48,7 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/profile-avatar.webp",
+	avatar: "/profile-avatar.webp?v=52884279c1",
 	name: "泡泡雨",
 	bio: "记录学习，分享兴趣，慢慢充实自己的空间。",
 	// Add your own social links when ready.

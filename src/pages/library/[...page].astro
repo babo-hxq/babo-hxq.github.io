@@ -28,5 +28,5 @@ const len = page.data.length;
     </header>
     <PostPage page={page}></PostPage>
     {len === 0 && <div class="card-base p-8 mb-4 text-75">这里还没有文章，笔记会陆续更新。</div>}
-    <Pagination class="mx-auto onload-animation" page={page} basePath="/library/" style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+    <Pagination class="mx-auto" page={page} basePath="/library/"></Pagination>
 </MainGridLayout>

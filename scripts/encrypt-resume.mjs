@@ -21,7 +21,7 @@ await mkdir(privateDir, { recursive: true, mode: 0o700 });
 await createIfMissing(source, [
 	"## 教育经历", "教育背景与学习经历，待补充。",
 	"## 项目经历", "参与的项目、承担的工作与成果，待补充。",
-	"## 社会经历", "实习、社会实践与其他参与经历，待补充。",
+	"## 校园经历", "校园活动与任职经历，待补充。",
 ].join("\n\n") + "\n");
 await createIfMissing(keyFile, randomBytes(16).toString("base64url") + "\n");
 const code = (await readFile(keyFile, "utf8")).trim();

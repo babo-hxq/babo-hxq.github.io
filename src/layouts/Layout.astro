@@ -5,7 +5,7 @@ import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import GlobalStyles from "@components/GlobalStyles.astro";
-import { profileConfig, siteConfig } from "@/config";
+import { expressiveCodeConfig, profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
 	BANNER_HEIGHT,
@@ -75,7 +75,8 @@ const bannerOffset =
 
 <!DOCTYPE html>
 <html lang={siteLang} class:list={["bg-[var(--page-bg)] transition text-[14px] md:text-[16px]", { dark: DEFAULT_THEME === DARK_MODE }]}
-	  style={{ "--hue": configHue }}
+	  style={{ "--hue": configHue, "--banner-height-extend": `${BANNER_HEIGHT_EXTEND}vh` }}
+	  data-theme={expressiveCodeConfig.theme}
 	  data-overlayscrollbars-initialize
 >
 	<head>
@@ -113,7 +114,11 @@ const bannerOffset =
 		))}
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+		<style is:inline>
+			:root { color-scheme: light; }
+			:root.dark { color-scheme: dark; }
+		</style>
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, configHue}}>
 			// Load the theme from local storage
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			switch (theme) {
@@ -197,6 +202,7 @@ const bannerOffset =
 </style>
 
 <script>
+import SwupPreloadPlugin from "@swup/astro/client/SwupPreloadPlugin";
 import 'overlayscrollbars/overlayscrollbars.css';
 import {
 	OverlayScrollbars,
@@ -204,7 +210,6 @@ import {
 	// SizeObserverPlugin,
 	// ClickScrollPlugin
 } from 'overlayscrollbars';
-import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import {pathsEqual, url} from "../utils/url-utils";
 import {
 	BANNER_HEIGHT,
@@ -212,7 +217,6 @@ import {
 	BANNER_HEIGHT_EXTEND,
 	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT
 } from "../constants/constants";
-import { siteConfig } from '../config';
 
 /* Preload fonts */
 // (async function() {
@@ -271,22 +275,13 @@ function setClickOutsideToClose(panel: string, ignores: string[]) {
 				return;
 			}
 		}
-		panelDom!.classList.add("float-panel-closed");
+		panelDom?.classList.add("float-panel-closed");
 	});
 }
 setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
 setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"])
 setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"])
 
-
-function loadTheme() {
-	const theme = getStoredTheme()
-	setTheme(theme)
-}
-
-function loadHue() {
-	setHue(getHue())
-}
 
 function initCustomScrollbar() {
 	const bodyElement = document.querySelector('body');
@@ -353,30 +348,10 @@ function initCustomScrollbar() {
 	});
 }
 
-function showBanner() {
-	if (!siteConfig.banner.enable) return;
-
-	const banner = document.getElementById('banner');
-	if (!banner) {
-		console.error('Banner element not found');
-		return;
-	}
-
-	banner.classList.remove('opacity-0', 'scale-105');
-}
-
-function init() {
-	// disableAnimation()()		// TODO
-	loadTheme();
-	loadHue();
-	initCustomScrollbar();
-	showBanner();
-}
-
-/* Load settings when entering the site */
-init();
+initCustomScrollbar();
 
 const setup = () => {
+	window.swup.use(new SwupPreloadPlugin({ preloadInitialPage: false }));
 	// TODO: temp solution to change the height of the banner
 /*
 	window.swup.hooks.on('animation:out:start', () => {
@@ -390,9 +365,6 @@ const setup = () => {
 	})
 */
 	window.swup.hooks.on('link:click', () => {
-		// Remove the delay for the first time page load
-		document.documentElement.style.setProperty('--content-delay', '0ms')
-
 		// prevent elements from overlapping the navbar
 		if (!bannerEnabled) {
 			return
@@ -456,7 +428,7 @@ const setup = () => {
 if (window?.swup?.hooks) {
 	setup()
 } else {
-	document.addEventListener('swup:enable', setup)
+	document.addEventListener('swup:enable', setup, { once: true })
 }
 
 let backToTopBtn = document.getElementById('back-to-top-btn');

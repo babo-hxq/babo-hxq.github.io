@@ -66,22 +66,19 @@
 <svelte:window on:pagehide={lock} on:pageshow={(event) => { if (event.persisted) lock(); }} />
 
 <div class="resume" data-pagefind-ignore>
-	<div class="card-base p-6 md:p-8 mb-4">
-		<h1 bind:this={heading} tabindex="-1" class="resume-title">个人简历</h1>
-		{#if sections === null}
+	{#if sections === null}
+		<div class="card-base p-6 md:p-8 mb-4">
+			<h1 class="resume-title">个人简历</h1>
 			<form action={home} on:submit={unlock} class="mt-6 max-w-sm">
 				<label for="resume-code" class="block mb-2 text-75 font-medium">简历访问码</label>
 				<input id="resume-code" bind:this={field} type="password" autocomplete="off"
 					aria-describedby="resume-help" spellcheck="false"
 					class="w-full rounded-lg border border-[var(--line-divider)] bg-[var(--card-bg)] text-90 px-4 py-3" />
 				<p id="resume-help" class="mt-2 text-sm text-75">输入收到的访问码。留空或输入有误将返回首页。</p>
-				<div class="mt-5 flex items-center gap-4">
-					<button type="submit" disabled={busy} class="btn-regular px-5 py-2 rounded-lg">查看简历</button>
-					<a href={home} class="text-75 underline">返回首页</a>
-				</div>
+				<button type="submit" disabled={busy} class="btn-regular mt-5 w-fit px-5 py-2 rounded-lg">查看简历</button>
 			</form>
-		{/if}
-	</div>
+		</div>
+	{/if}
 	<dialog bind:this={feedback} aria-labelledby="resume-feedback-title"
 		aria-describedby="resume-feedback-detail" on:close={() => window.location.replace(home)}
 		class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-[var(--radius-large)] border border-[var(--line-divider)] bg-[var(--card-bg)] p-6 shadow-2xl sm:p-8">
@@ -93,10 +90,14 @@
 		</form>
 	</dialog>
 	{#if sections}
-		{#each sections as section}
+		{#each sections as section, index}
 			<section class="resume-section card-base p-6 md:p-8 mb-4"
-				class:activities={section.title === "社会经历"} class:awards={section.title === "获奖荣誉"}>
-				<h2>{section.title}</h2>
+				class:activities={section.title === "校园经历"} class:awards={section.title === "获奖荣誉"}>
+				{#if index === 0}
+					<h1 bind:this={heading} tabindex="-1">{section.title}</h1>
+				{:else}
+					<h2>{section.title}</h2>
+				{/if}
 				<div class="resume-content">
 					{#if section.fields}
 						{@const photoRows = Math.min(3, section.fields.length)}
@@ -159,7 +160,7 @@
 		font-weight: 700;
 		line-height: 1.35;
 	}
-	.resume-section h2 {
+	.resume-section :is(h1, h2) {
 		color: var(--resume-heading);
 		font-size: 1.45rem;
 		font-weight: 700;
